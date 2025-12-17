@@ -1,5 +1,6 @@
 <Solution>
   <Project Path="QueryBuilder.Sample/QueryBuilder.Sample.csproj" />
+  <Project Path="QueryBuilder.Tests/QueryBuilder.Tests.csproj" />
   <Project Path="QueryBuilder/QueryBuilder.csproj" />
   <Folder Name="/Solution Items/">
       <File Path="Directory.Build.props" />
