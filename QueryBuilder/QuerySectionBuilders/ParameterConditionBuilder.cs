@@ -9,7 +9,6 @@ public class ParameterConditionBuilder : IQuerySectionBuilder
 {
     public required string ParameterKey { get; init; }
     public required string ColumnName { get; init; }
-    public required string Operator { get; init; }
 
     public void Build(StringBuilder stringBuilder, QueryContext queryContext)
     {

@@ -1,8 +1,9 @@
 using System.Text.Json;
 using QueryBuilder.Core;
-using System.Text;
 using QueryBuilder.Abstract;
 using QueryBuilder.QuerySectionBuilders;
+using Newtonsoft.Json;
+using JsonSerializer = System.Text.Json.JsonSerializer;
 
 namespace QueryBuilder.Sample;
 
@@ -11,22 +12,21 @@ public class Program
     public static void Main(string[] args)
     {
         var json = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "appsettings.json"));
-        var options = new JsonSerializerOptions
-        {
-            WriteIndented = true,
-            PropertyNameCaseInsensitive = true
-        };
 
         try
         {
-            var root = JsonSerializer.Deserialize<RootConfig>(json, options);
+            var root = JsonConvert.DeserializeObject<RootConfig>(json, new JsonSerializerSettings
+            {
+                TypeNameHandling = TypeNameHandling.Auto
+            });
             if (root?.Queries == null)
             {
                 Console.WriteLine("No queries found in configuration.");
                 return;
             }
-            var tableConfigsJson = JsonSerializer.Serialize(root.TableConfigs);
-            var tableConfigs = JsonSerializer.Deserialize<Dictionary<string, TableConfig>>(tableConfigsJson, options);
+            
+            var tableConfigs = JsonConvert.DeserializeObject<Dictionary<string, TableConfig>>(
+                JsonConvert.SerializeObject(root.TableConfigs));
             
             var paramsDict = new Dictionary<string, object>
             {
@@ -52,7 +52,6 @@ public class Program
 
             var query = root.Queries["UseCase1"];
             
-            // Generate both queries in one call
             var result = query.BuildBoth(context);
             
             Console.WriteLine("Count Query:");
