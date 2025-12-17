@@ -11,7 +11,7 @@ public class ExpirationDateConditionBuilder : IQuerySectionBuilder
     {
         if (string.IsNullOrWhiteSpace(queryContext.ExpirationDateColumn))
         {
-            return;
+            throw new InvalidOperationException("ExpirationDateColumn is required in QueryContext for ExpirationDateConditionBuilder.");
         }
 
         var comparisonTime = DateTime.Now.Add(Offset);

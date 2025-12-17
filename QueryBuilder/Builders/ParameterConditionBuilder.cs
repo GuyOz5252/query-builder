@@ -16,7 +16,7 @@ public class ParameterConditionBuilder : IQuerySectionBuilder
         if (string.IsNullOrWhiteSpace(ParameterKey) || 
             !queryContext.Parameters.TryGetValue(ParameterKey, out var element))
         {
-            return;
+            throw new InvalidOperationException($"Parameter '{ParameterKey}' is required but not found in QueryContext.Parameters.");
         }
         
         var col = string.IsNullOrWhiteSpace(ColumnName) ? ParameterKey : ColumnName;

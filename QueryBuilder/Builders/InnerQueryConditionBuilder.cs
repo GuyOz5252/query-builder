@@ -12,7 +12,7 @@ public class InnerQueryConditionBuilder : IQuerySectionBuilder
     {
         if (string.IsNullOrWhiteSpace(ColumnName))
         {
-            return;
+            throw new InvalidOperationException("ColumnName is required for InnerQueryConditionBuilder.");
         }
 
         stringBuilder.Append(ColumnName);

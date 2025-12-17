@@ -12,7 +12,7 @@ public class TimeRangeConditionBuilder : IQuerySectionBuilder
     {
         if (string.IsNullOrWhiteSpace(queryContext.TimeColumn))
         {
-            return;
+            throw new InvalidOperationException("TimeColumn is required in QueryContext for TimeRangeConditionBuilder.");
         }
 
         var from = queryContext.TimeFrom.Add(StartOffset);
