@@ -11,18 +11,43 @@ public class QueryBuilder : IQuerySectionBuilder
     {
         stringBuilder.Append("SELECT ");
         
-        if (queryContext.Distinct)
+        if (queryContext.IsCountQuery)
         {
-            stringBuilder.Append("DISTINCT ");
-        }
-        
-        if (queryContext.SelectColumns.Count == 0 || queryContext.SelectColumns is ["*"])
-        {
-            stringBuilder.Append('*');
+            if (queryContext.Distinct)
+            {
+                stringBuilder.Append("COUNT(DISTINCT(");
+                if (queryContext.SelectColumns.Count == 0 || queryContext.SelectColumns is ["*"])
+                {
+                    stringBuilder.Append('*');
+                }
+                else
+                {
+                    var columnsWithoutAliases = queryContext.SelectColumns
+                        .Select(col => col.Split(' ')[0].Trim());
+                    stringBuilder.Append(string.Join(", ", columnsWithoutAliases));
+                }
+                stringBuilder.Append("))");
+            }
+            else
+            {
+                stringBuilder.Append("COUNT(*)");
+            }
         }
         else
         {
-            stringBuilder.Append(string.Join(", ", queryContext.SelectColumns));
+            if (queryContext.Distinct)
+            {
+                stringBuilder.Append("DISTINCT ");
+            }
+            
+            if (queryContext.SelectColumns.Count == 0 || queryContext.SelectColumns is ["*"])
+            {
+                stringBuilder.Append('*');
+            }
+            else
+            {
+                stringBuilder.Append(string.Join(", ", queryContext.SelectColumns));
+            }
         }
         
         stringBuilder.Append(" FROM ");
@@ -39,7 +64,7 @@ public class QueryBuilder : IQuerySectionBuilder
             stringBuilder.Length = originalLength;
         }
         
-        if (queryContext.Limit.HasValue)
+        if (!queryContext.IsCountQuery && queryContext.Limit.HasValue)
         {
             stringBuilder.Append(" LIMIT ");
             stringBuilder.Append(queryContext.Limit.Value);

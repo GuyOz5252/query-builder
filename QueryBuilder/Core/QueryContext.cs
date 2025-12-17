@@ -14,4 +14,5 @@ public class QueryContext
     public int? Limit { get; init; }
     public string? ExpirationDateColumn { get; init; }
     public string? TimeColumn { get; init; }
+    public bool IsCountQuery { get; set; }
 }

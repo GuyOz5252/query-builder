@@ -1,6 +1,7 @@
 using System.Text.Json;
 using QueryBuilder.Core;
 using System.Text;
+using QueryBuilder.Builders;
 
 namespace QueryBuilder.Sample;
 
@@ -48,12 +49,17 @@ public class Program
                 ExpirationDateColumn = "expirationdate"
             };
 
-            var query = root.Queries["UseCase2"];
-            Console.WriteLine("Generated SQL");
-            var sb = new StringBuilder();
-            query.Build(sb, context);
-            var sql = sb.ToString();
-            Console.WriteLine(sql);
+            var query = root.Queries["UseCase1"];
+            
+            // Generate both queries in one call
+            var result = query.BuildBoth(context);
+            
+            Console.WriteLine("Count Query:");
+            Console.WriteLine(result.CountQuery);
+            Console.WriteLine();
+            
+            Console.WriteLine("Full Query:");
+            Console.WriteLine(result.FullQuery);
         }
         catch (Exception ex)
         {
