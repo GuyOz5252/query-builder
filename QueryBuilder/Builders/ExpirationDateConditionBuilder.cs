@@ -1,0 +1,24 @@
+using System.Text;
+using QueryBuilder.Core;
+
+namespace QueryBuilder.Builders;
+
+public class ExpirationDateConditionBuilder : IQuerySectionBuilder
+{
+    public TimeSpan Offset { get; init; } = TimeSpan.Zero;
+
+    public void Build(StringBuilder stringBuilder, QueryContext queryContext)
+    {
+        if (string.IsNullOrWhiteSpace(queryContext.ExpirationDateColumn))
+        {
+            return;
+        }
+
+        var comparisonTime = DateTime.Now.Add(Offset);
+        
+        stringBuilder.Append(queryContext.ExpirationDateColumn);
+        stringBuilder.Append(" < TIMESTAMP '");
+        stringBuilder.Append(comparisonTime.ToString("yyyy-MM-dd HH:mm:ss"));
+        stringBuilder.Append('\'');
+    }
+}

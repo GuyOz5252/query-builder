@@ -1,0 +1,11 @@
+<Solution>
+  <Project Path="QueryBuilder.Sample/QueryBuilder.Sample.csproj" />
+  <Project Path="QueryBuilder/QueryBuilder.csproj" />
+  <Folder Name="/Solution Items/">
+      <File Path="Directory.Build.props" />
+      <File Path="Directory.Packages.props" />
+      <File Path="README.md" />
+      <File Path=".gitignore" />
+      <File Path=".editorconfig" />
+  </Folder>
+</Solution>
