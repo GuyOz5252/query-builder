@@ -1,7 +1,8 @@
 using System.Text;
+using QueryBuilder.Abstract;
 using QueryBuilder.Core;
 
-namespace QueryBuilder.Builders;
+namespace QueryBuilder.QuerySectionBuilders;
 
 public static class QueryBuilderExtensions
 {

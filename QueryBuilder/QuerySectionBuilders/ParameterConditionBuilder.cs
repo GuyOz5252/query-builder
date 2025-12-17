@@ -1,10 +1,9 @@
-using System.Text.Json;
-using System.Text.Json.Serialization;
-using QueryBuilder.Core;
 using System.Text;
+using System.Text.Json;
 using QueryBuilder.Abstract;
+using QueryBuilder.Core;
 
-namespace QueryBuilder.Builders;
+namespace QueryBuilder.QuerySectionBuilders;
 
 public class ParameterConditionBuilder : IQuerySectionBuilder
 {

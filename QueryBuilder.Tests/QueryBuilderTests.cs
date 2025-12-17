@@ -1,8 +1,8 @@
 using System.Text;
 using System.Text.Json;
 using FluentAssertions;
-using QueryBuilder.Builders;
 using QueryBuilder.Core;
+using QueryBuilder.QuerySectionBuilders;
 
 namespace QueryBuilder.Tests;
 
@@ -48,7 +48,7 @@ public class QueryBuilderTests
     {
         // Arrange
         var context = CreateTestContext();
-        var builder = new Builders.QueryBuilder
+        var builder = new QuerySectionBuilders.QueryBuilder
         {
             Where = new AllParametersConditionBuilder()
         };
@@ -69,7 +69,7 @@ public class QueryBuilderTests
     {
         // Arrange
         var context = CreateTestContext(distinct: true);
-        var builder = new Builders.QueryBuilder
+        var builder = new QuerySectionBuilders.QueryBuilder
         {
             Where = new AllParametersConditionBuilder()
         };
@@ -88,7 +88,7 @@ public class QueryBuilderTests
     {
         // Arrange
         var context = CreateTestContext(limit: 100);
-        var builder = new Builders.QueryBuilder
+        var builder = new QuerySectionBuilders.QueryBuilder
         {
             Where = new AllParametersConditionBuilder()
         };
@@ -108,7 +108,7 @@ public class QueryBuilderTests
         // Arrange
         var context = CreateTestContext();
         context.IsCountQuery = true;
-        var builder = new Builders.QueryBuilder
+        var builder = new QuerySectionBuilders.QueryBuilder
         {
             Where = new AllParametersConditionBuilder()
         };
@@ -129,7 +129,7 @@ public class QueryBuilderTests
         // Arrange
         var context = CreateTestContext(distinct: true);
         context.IsCountQuery = true;
-        var builder = new Builders.QueryBuilder
+        var builder = new QuerySectionBuilders.QueryBuilder
         {
             Where = new AllParametersConditionBuilder()
         };
@@ -150,7 +150,7 @@ public class QueryBuilderTests
     {
         // Arrange
         var context = CreateTestContext(distinct: true, limit: 50);
-        var builder = new Builders.QueryBuilder
+        var builder = new QuerySectionBuilders.QueryBuilder
         {
             Where = new AllParametersConditionBuilder()
         };
@@ -304,7 +304,7 @@ public class QueryBuilderTests
     {
         // Arrange
         var context = CreateTestContext();
-        var innerBuilder = new Builders.QueryBuilder
+        var innerBuilder = new QuerySectionBuilders.QueryBuilder
         {
             Where = new AllParametersConditionBuilder()
         };

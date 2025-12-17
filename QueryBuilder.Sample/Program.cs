@@ -1,7 +1,8 @@
 using System.Text.Json;
 using QueryBuilder.Core;
 using System.Text;
-using QueryBuilder.Builders;
+using QueryBuilder.Abstract;
+using QueryBuilder.QuerySectionBuilders;
 
 namespace QueryBuilder.Sample;
 

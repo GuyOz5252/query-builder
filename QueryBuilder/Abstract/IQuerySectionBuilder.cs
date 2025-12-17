@@ -1,11 +1,12 @@
-using System.Text.Json.Serialization;
-using QueryBuilder.Builders;
 using System.Text;
+using System.Text.Json.Serialization;
+using QueryBuilder.Core;
+using QueryBuilder.QuerySectionBuilders;
 
-namespace QueryBuilder.Core;
+namespace QueryBuilder.Abstract;
 
 [JsonPolymorphic(TypeDiscriminatorPropertyName = "$type")]
-[JsonDerivedType(typeof(Builders.QueryBuilder), typeDiscriminator: "Query")]
+[JsonDerivedType(typeof(QuerySectionBuilders.QueryBuilder), typeDiscriminator: "Query")]
 [JsonDerivedType(typeof(CompositeQuerySectionBuilder), typeDiscriminator: "Group")]
 [JsonDerivedType(typeof(ParameterConditionBuilder), typeDiscriminator: "Parameter")]
 [JsonDerivedType(typeof(AllParametersConditionBuilder), typeDiscriminator: "AllParameters")]
