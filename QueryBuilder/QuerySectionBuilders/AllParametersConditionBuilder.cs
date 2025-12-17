@@ -1,6 +1,7 @@
 using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Options;
+using QueryBuilder.Abstract;
 using QueryBuilder.Core;
 
 namespace QueryBuilder.Builders;

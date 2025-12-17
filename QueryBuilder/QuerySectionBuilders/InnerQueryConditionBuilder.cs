@@ -1,5 +1,6 @@
 using QueryBuilder.Core;
 using System.Text;
+using QueryBuilder.Abstract;
 
 namespace QueryBuilder.Builders;
 

@@ -2,6 +2,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using QueryBuilder.Core;
 using System.Text;
+using QueryBuilder.Abstract;
 
 namespace QueryBuilder.Builders;
 
